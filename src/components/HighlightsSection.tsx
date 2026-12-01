@@ -34,6 +34,9 @@ export default function HighlightsSection() {
           </StaggerItem>
         ))}
       </StaggerContainer>
+      <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+        Operational percentages are approximate internal figures. Their measurement windows and denominators are not published; table counts refer to 30+ tables in each system.
+      </p>
     </SectionFrame>
   );
 }

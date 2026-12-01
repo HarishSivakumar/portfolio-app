@@ -6,7 +6,7 @@ import { SKILL_CATEGORIES } from "@/data/portfolio";
 import SectionFrame from "./SectionFrame";
 
 export default function SkillsSection() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedCategory, setSelectedCategory] = useState<string>("backend");
 
   const visibleCategories =
     selectedCategory === "all"
@@ -35,7 +35,7 @@ export default function SkillsSection() {
                 : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-ink)]"
             }`}
           >
-            All Categories ({SKILL_CATEGORIES.length})
+            All categories ({SKILL_CATEGORIES.length})
           </button>
 
           {SKILL_CATEGORIES.map((category) => {

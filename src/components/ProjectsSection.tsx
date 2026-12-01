@@ -199,6 +199,20 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
                   <div>
                     <h4 className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
+                      Technical Decisions &amp; Trade-offs
+                    </h4>
+                    <ul className="mt-1.5 space-y-1.5 text-[var(--text-secondary)]">
+                      {project.caseStudy.tradeoffs.map((tradeoff) => (
+                        <li key={tradeoff} className="flex items-start gap-2">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                          <span className="leading-relaxed">{tradeoff}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
                       Engineering Focus
                     </h4>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -211,6 +225,15 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                         </span>
                       ))}
                     </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
+                      Evaluation
+                    </h4>
+                    <p className="mt-1.5 leading-relaxed text-[var(--text-ink-3)]">
+                      {project.caseStudy.evaluation}
+                    </p>
                   </div>
                 </div>
               </motion.div>

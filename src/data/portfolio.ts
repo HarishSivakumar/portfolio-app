@@ -33,7 +33,9 @@ export interface HighlightMetric {
 export interface ProjectCaseStudy {
   problem: string;
   architectureNotes: string[];
+  tradeoffs: string[];
   engineeringFocus: string[];
+  evaluation: string;
 }
 
 export interface ProjectItem {
@@ -74,12 +76,13 @@ export interface CertificationItem {
 export const PROFILE = {
   name: "Harish Sivakumar",
   initials: "HS",
-  identity: "Full Stack Engineer | AI & Analytics | Cloud Engineering",
-  headline: "Building intelligent products at the intersection of software, AI & data.",
+  identity: "Software Engineer | Full Stack · Backend · Applied AI",
+  headline: "Production software, AI infrastructure, and cloud systems.",
   heroSummary:
     "Software engineer building production AI pipelines, serverless cloud backends, and analytical data systems",
   location: "India · Open to Global Opportunities",
-  availability: "Open to Software, Full Stack & Applied AI roles",
+  availability: "Open to Software, Full Stack, Backend & Applied AI roles",
+  resumePath: "/Harish-Sivakumar-Resume.pdf",
   links: {
     github: "https://github.com/HarishSivakumar",
     linkedin: "https://www.linkedin.com/in/harish2101",
@@ -106,20 +109,16 @@ export const ABOUT_PARAGRAPHS = [
 
   "What started as an internship evolved into a full-time role as a Full Stack Engineer working across AI and Analytics. Since then, I’ve been involved in building and shipping production systems spanning serverless backend architecture, APIs, data infrastructure, RAG pipelines, AI integrations, analytics, and customer-facing product workflows.",
 
-  "My interests lie in Artificial Intelligence, Machine Learning, Data Engineering and Analytics, Backend Engineering, Cloud Infrastructure, and AWS. I enjoy exploring how these technologies come together to build scalable, intelligent, and reliable systems.",
+  "I’m targeting Software Engineer, Full Stack Engineer, Backend Engineer, and Applied AI Engineer roles. My analytics and data engineering experience supports that focus: building reliable product systems from APIs and data pipelines to AI workflows.",
 
   "I learn by building, take ownership of problems, and enjoy turning ideas into working solutions while continuously exploring new technologies and engineering challenges.",
 ];
 
 export const CAREER_INTERESTS = [
+  "Software Engineering",
   "Full Stack Engineering",
   "Backend Engineering",
-  "Software Engineering",
   "Applied AI Engineering",
-  "AI Product Development",
-  "Machine Learning Engineering",
-  "Data Engineering & Analytics",
-  "AI & ML Consultant",
 ];
 
 export const ENGINEERING_HIGHLIGHTS: HighlightMetric[] = [
@@ -137,12 +136,12 @@ export const ENGINEERING_HIGHLIGHTS: HighlightMetric[] = [
   },
   {
     value: "~95%",
-    label: "Error Capture via ICM & RCA",
+    label: "Errors Captured via ICM & RCA",
     detail:
-      "Established incident management, severity/escalation metrics, and 20+ CloudWatch widgets—speeding fixes by 70–80%.",
+      "Approximate internal figure associated with incident management and severity/escalation workflows; the underlying measurement window and denominator are not published.",
   },
   {
-    value: "30+ / 30+",
+    value: "30+ each",
     label: "DynamoDB & Redshift Tables",
     detail:
       "Engineered operational NoSQL tables and analytical Redshift schemas (MVs, stored procedures, CTEs) relied on by ~95% of core services.",
@@ -199,7 +198,7 @@ export const ZIPTIER_EXPERIENCE = {
       domain: "Cloud & Backend",
     },
     {
-      text: "Helped establish Incident Management (ICM) and Root Cause Analysis (RCA) workflows with severity and escalation metrics, catching ~95% of errors and accelerating issue resolution by 70–80%.",
+      text: "Helped establish Incident Management (ICM) and Root Cause Analysis (RCA) workflows with severity and escalation metrics; internal reporting estimated ~95% error capture and 70–80% faster issue resolution (measurement window and definitions not published).",
       domain: "Cloud & Backend",
     },
     {
@@ -429,11 +428,17 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
         "Structures tool execution and state transitions so automated actions remain auditable and recoverable.",
         "Designed around modular workflow stages that integrate cleanly with external webhooks, CRMs, and notification channels.",
       ],
+      tradeoffs: [
+        "Keep policy decisions deterministic after model classification to make routing predictable and easier to audit.",
+        "Add a human review path for ambiguous cases, accepting some manual follow-up to avoid unsafe automatic escalation.",
+      ],
       engineeringFocus: [
         "Structured prompt contracts and schema-validated outputs",
         "Stateful orchestration with clear human-in-the-loop escalation paths",
         "Composable API boundaries for downstream integrations",
       ],
+      evaluation:
+        "No benchmark figures or evaluation dataset are published for this project yet.",
     },
   },
   {
@@ -461,11 +466,17 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
         "Combines dense semantic embeddings with sparse lexical retrieval to preserve both conceptual recall and exact-term precision.",
         "Applies pre-generation context assembly and source attribution to keep responses grounded and inspectable.",
       ],
+      tradeoffs: [
+        "Hybrid retrieval adds indexing and relevance-tuning complexity in exchange for better coverage of both semantic questions and exact terms.",
+        "Metadata-rich chunking improves filtering and traceability, while requiring more care during parsing and ingestion.",
+      ],
       engineeringFocus: [
         "Layout-aware chunking & metadata filtering strategies",
         "Hybrid dense + sparse retrieval fusion",
         "Production reliability for large document payloads and citation traceability",
       ],
+      evaluation:
+        "No public retrieval benchmark, test-set results, or quality scores are available for this project yet.",
     },
   },
 ];

@@ -16,11 +16,13 @@ const CERT_FILTERS: CertFilter[] = ["All", "AI & ML", "Security", "Analytics & C
 
 export default function HonorsSection() {
   const [certFilter, setCertFilter] = useState<CertFilter>("All");
+  const [showAllCerts, setShowAllCerts] = useState(false);
 
-  const filteredCerts =
+  const matchingCerts =
     certFilter === "All"
       ? CERTIFICATIONS
       : CERTIFICATIONS.filter((cert) => cert.category === certFilter);
+  const filteredCerts = showAllCerts ? matchingCerts : matchingCerts.slice(0, 4);
 
   return (
     <SectionFrame
@@ -92,7 +94,7 @@ export default function HonorsSection() {
         <div id="certifications" className="scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">
-              Licenses &amp; Certifications ({filteredCerts.length})
+              Licenses &amp; Certifications ({matchingCerts.length})
             </h3>
 
             <div
@@ -195,6 +197,17 @@ export default function HonorsSection() {
               ))}
             </AnimatePresence>
           </div>
+          {matchingCerts.length > 4 && (
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowAllCerts((showAll) => !showAll)}
+                className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--text-ink)]"
+              >
+                {showAllCerts ? "Show fewer" : `Show all ${matchingCerts.length} credentials`}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </SectionFrame>

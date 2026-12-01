@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { motion } from "motion/react";
 import { PROFILE } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
@@ -44,6 +44,15 @@ export default function HeroSection() {
               >
                 <span>View My Work</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </a>
+
+              <a
+                href={PROFILE.resumePath}
+                download
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-medium text-[var(--text-ink)] transition-colors hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <Download className="h-4 w-4" />
+                Download Resume
               </a>
 
               <a
