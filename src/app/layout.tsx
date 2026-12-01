@@ -1,140 +1,80 @@
-import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
-import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { ScrollProgress } from '@/components/layout/ScrollProgress';
-import { CustomCursor } from '@/components/layout/CustomCursor';
-import { CommandPalette } from '@/components/shared/CommandPalette';
-import { siteConfig } from '@/config/site';
-import './globals.css';
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { MotionProvider } from "@/components/MotionPrimitives";
+import "./globals.css";
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
+  title: "Harish Sivakumar — Full Stack Engineer | AI & Analytics | Cloud",
+  description:
+    "Personal portfolio of Harish Sivakumar, a Full Stack Engineer specializing in Applied AI, RAG pipelines, AWS serverless architecture, and analytics engineering.",
   keywords: [
-    'Full Stack Engineer',
-    'AI Engineer',
-    'Cloud Engineer',
-    'Data Engineering',
-    'React',
-    'Next.js',
-    'TypeScript',
-    'AWS',
-    'Portfolio',
-    'Harish Sivakumar',
+    "Harish Sivakumar",
+    "Full Stack Engineer",
+    "AI Engineer",
+    "Cloud Engineering",
+    "AWS Lambda",
+    "RAG",
+    "Analytics Engineering",
+    "Bennett University",
+    "ZipTier",
   ],
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
-  creator: siteConfig.name,
+  authors: [{ name: "Harish Sivakumar", url: "https://github.com/HarishSivakumar" }],
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.title,
-      },
-    ],
+    title: "Harish Sivakumar — Full Stack Engineer | AI & Analytics",
+    description:
+      "Building intelligent products at the intersection of software, AI & data.",
+    type: "website",
+    locale: "en_US",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  icons: {
-    icon: '/favicon.ico',
+    card: "summary_large_image",
+    title: "Harish Sivakumar — Full Stack Engineer | AI & Analytics",
+    description:
+      "Building intelligent products at the intersection of software, AI & data.",
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
-  ],
-  width: 'device-width',
-  initialScale: 1,
-};
+const THEME_INIT_SCRIPT = `
+  (function() {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+`;
 
-// JSON-LD structured data
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  jobTitle: 'Full Stack Engineer',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'ZipTier',
-  },
-  knowsAbout: [
-    'Full Stack Development',
-    'Artificial Intelligence',
-    'Cloud Computing',
-    'Data Engineering',
-    'React',
-    'Next.js',
-    'AWS',
-  ],
-  sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${inter.variable} font-sans antialiased`}
-      >
-        <ThemeProvider>
-          <SmoothScrollProvider>
-            <ScrollProgress />
-            <CustomCursor />
-            <CommandPalette />
-            <Navbar />
-            <main className="min-h-screen">{children}</main>
-            <Footer />
-          </SmoothScrollProvider>
-        </ThemeProvider>
+      <body className="min-h-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-ink)]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[var(--btn-primary-bg)] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-[var(--btn-primary-text)]"
+        >
+          Skip to main content
+        </a>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

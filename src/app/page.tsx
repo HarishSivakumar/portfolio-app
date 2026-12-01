@@ -1,25 +1,31 @@
-import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
-import { Skills } from '@/components/sections/Skills';
-import { Projects } from '@/components/sections/Projects';
-import { Experience } from '@/components/sections/Experience';
-import { GitHubActivity } from '@/components/sections/GitHubActivity';
-import { Certifications } from '@/components/sections/Certifications';
-import { Resume } from '@/components/sections/Resume';
-import { Contact } from '@/components/sections/Contact';
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
+import HighlightsSection from "@/components/HighlightsSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import SkillsSection from "@/components/SkillsSection";
+import ProjectsSection from "@/components/ProjectsSection";
+import EducationSection from "@/components/EducationSection";
+import HonorsSection from "@/components/HonorsSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <GitHubActivity />
-      <Certifications />
-      <Resume />
-      <Contact />
+      <Navbar />
+      <main id="main-content" className="flex-1">
+        <HeroSection />
+        <AboutSection />
+        <HighlightsSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <EducationSection />
+        <HonorsSection />
+        <ContactSection />
+      </main>
+      <Footer />
     </>
   );
 }
