@@ -27,14 +27,14 @@ export default function HonorsSection() {
   return (
     <SectionFrame
       id="honors"
-      title="Honors & Certifications"
-      subtitle="Competitive hackathons, national engineering challenges, and verified technical credentials across AI, analytics, and security."
+      title="Professional Recognition & Certifications"
+      subtitle="Alumni roundtable recognition, engineering challenges, and technical credentials across AI, analytics, and security."
     >
       <div className="space-y-10">
         {/* Honors & Awards */}
         <div>
           <h3 className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">
-            Honors &amp; Awards ({HONORS_AND_AWARDS.length})
+            Professional Recognition &amp; Awards ({HONORS_AND_AWARDS.length})
           </h3>
 
           <div className="mt-3 divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">

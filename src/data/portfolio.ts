@@ -523,6 +523,12 @@ export const EDUCATION = {
 
 export const HONORS_AND_AWARDS: HonorItem[] = [
   {
+    title: "Alumni Roundtable Panelist, Global AI Summit",
+    issuerOrContext: "Bennett University",
+    date: "Nov 2026",
+    outcome: "Participated as a panelist in the alumni roundtable.",
+  },
+  {
     title: "Hack For Impact",
     issuerOrContext: "Issued by IIIT Delhi",
     date: "Mar 2025",

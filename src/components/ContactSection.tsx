@@ -29,7 +29,7 @@ export default function ContactSection() {
         <p className="max-w-2xl text-base leading-relaxed text-[var(--text-ink-3)]">
           If you&apos;re hiring for Full Stack, Backend, Software, or Applied AI
           Engineering roles across any domain or want to discuss building
-          scalable products, AI systems, and data platforms internationally —
+          scalable products, AI systems, and data platforms internationally,
           I&apos;d love to connect.
         </p>
 
