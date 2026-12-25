@@ -39,12 +39,12 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-header)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <a
           href="#"
-          className="group flex items-center gap-3 text-sm font-medium text-[var(--text-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="group flex items-center gap-3 text-sm font-semibold text-[var(--text-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] font-mono text-xs text-[var(--accent)] transition-colors group-hover:border-[var(--accent-border)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--accent)] font-mono text-xs text-[#07120e] transition-colors group-hover:border-[var(--accent-border)]">
             {PROFILE.initials}
           </span>
           <span className="tracking-tight">{PROFILE.name}</span>
@@ -76,7 +76,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             className="hidden rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--text-ink)] sm:inline-flex"
           >
-            github.com/HarishSivakumar
+            View GitHub ↗
           </a>
 
           <ThemeToggle />

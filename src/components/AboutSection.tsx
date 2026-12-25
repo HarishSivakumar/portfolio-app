@@ -6,7 +6,6 @@ export default function AboutSection() {
   return (
     <SectionFrame
       id="about"
-      index="01"
       title="About"
       subtitle="From university CS fundamentals to owning production AI, cloud, and analytics workflows in an early-stage SaaS startup."
     >
@@ -55,7 +54,7 @@ export default function AboutSection() {
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="font-mono text-[var(--text-muted)]">Degree</dt>
-                    <dd className="text-right text-[var(--text-ink-3)]">B.Tech CSE &apos;26</dd>
+                    <dd className="text-right text-[var(--text-ink-3)]">B.Tech CSE</dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="font-mono text-[var(--text-muted)]">CGPA</dt>

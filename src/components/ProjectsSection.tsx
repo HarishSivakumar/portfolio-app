@@ -1,14 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   ChevronDown,
   ChevronUp,
-  Layers,
-  ImageIcon,
 } from "lucide-react";
 import { FEATURED_PROJECTS, PROFILE, type ProjectItem } from "@/data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
@@ -17,9 +14,6 @@ import SectionFrame from "./SectionFrame";
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   const [expanded, setExpanded] = useState(false);
-  const [visualMode, setVisualMode] = useState<"architecture" | "preview">(
-    "architecture"
-  );
 
   return (
     <article className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
@@ -66,72 +60,9 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           {project.description}
         </p>
 
-        {/* Visual Switcher: Architecture Diagram vs Screenshot Slot */}
         <div className="mt-5">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-              System View
-            </span>
-            <div className="inline-flex rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-0.5 font-mono text-[11px]">
-              <button
-                type="button"
-                onClick={() => setVisualMode("architecture")}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 transition-colors ${
-                  visualMode === "architecture"
-                    ? "bg-[var(--bg-card-hover)] text-[var(--text-ink)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
-                }`}
-              >
-                <Layers className="h-3 w-3" />
-                <span>Architecture</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisualMode("preview")}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 transition-colors ${
-                  visualMode === "preview"
-                    ? "bg-[var(--bg-card-hover)] text-[var(--text-ink)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
-                }`}
-              >
-                <ImageIcon className="h-3 w-3" />
-                <span>Preview</span>
-              </button>
-            </div>
-          </div>
-
-          {visualMode === "architecture" ? (
-            <ProjectDiagram type={project.diagramType} />
-          ) : project.screenshotPath ? (
-            <div className="overflow-hidden rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-              <Image
-                src={project.screenshotPath}
-                alt={`${project.name} screenshot`}
-                width={1200}
-                height={675}
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          ) : (
-            <div className="bg-engineering-grid flex min-h-[164px] flex-col items-center justify-center rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] px-6 py-8 text-center">
-              <ImageIcon className="h-5 w-5 text-[var(--text-muted)]" />
-              <p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
-                Project screenshots &amp; demo link slot
-              </p>
-              <p className="mt-1 max-w-md text-xs text-[var(--text-muted)]">
-                Explore the source repository and implementation details on{" "}
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--accent)] underline-offset-4 hover:underline"
-                >
-                  {project.repoHint}
-                </a>
-                .
-              </p>
-            </div>
-          )}
+          <p className="mb-2 text-xs font-medium text-[var(--text-secondary)]">How it works</p>
+          <ProjectDiagram type={project.diagramType} />
         </div>
 
         {/* Tech Stack */}
@@ -185,7 +116,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
                   <div>
                     <h4 className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-                      Architecture Breakdown
+                      How it works
                     </h4>
                     <ul className="mt-1.5 space-y-1.5 text-[var(--text-secondary)]">
                       {project.caseStudy.architectureNotes.map((note) => (
@@ -249,7 +180,6 @@ export default function ProjectsSection() {
   return (
     <SectionFrame
       id="projects"
-      index="05"
       title="Featured Projects"
       subtitle="Selected AI and systems-oriented builds with architecture schematics, stack breakdowns, and source links."
     >

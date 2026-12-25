@@ -38,9 +38,8 @@ export default function ExperienceSection() {
   return (
     <SectionFrame
       id="experience"
-      index="03"
       title="Experience"
-      subtitle="Production engineering inside a US-based AI marketing & sales SaaS startup, progressing from intern to full-time engineer."
+      subtitle="Production engineering at an AI marketing and sales SaaS startup, progressing from intern to full-time engineer."
     >
       <div className="space-y-8">
         {/* Company Header */}

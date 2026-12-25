@@ -22,7 +22,6 @@ export default function ContactSection() {
   return (
     <SectionFrame
       id="contact"
-      index="08"
       title="Contact"
       subtitle="Open to conversations with recruiters, engineering managers, founders, and fellow builders."
     >

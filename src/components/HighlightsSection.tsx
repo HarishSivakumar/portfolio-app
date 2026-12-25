@@ -7,7 +7,6 @@ export default function HighlightsSection() {
   return (
     <SectionFrame
       id="highlights"
-      index="02"
       title="Engineering Scope"
       subtitle="Factual production footprint across serverless compute, latency optimization, incident reliability, data pipelines, hybrid RAG, and automation."
     >
@@ -18,10 +17,10 @@ export default function HighlightsSection() {
         {ENGINEERING_HIGHLIGHTS.map((item) => (
           <StaggerItem
             key={item.label}
-            className="flex flex-col justify-between bg-[var(--bg-surface)] p-5 transition-colors hover:bg-[var(--bg-elevated)]"
+            className="metric-tile flex flex-col justify-between bg-[var(--bg-surface)] p-5 transition-colors hover:bg-[var(--bg-elevated)]"
           >
             <div>
-              <p className="font-mono text-2xl font-semibold tracking-tight text-[var(--text-ink)]">
+              <p className="font-mono text-3xl font-semibold tracking-tight text-[var(--text-ink)]">
                 {item.value}
               </p>
               <h3 className="mt-1.5 text-sm font-medium text-[var(--text-ink-2)]">

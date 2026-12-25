@@ -16,7 +16,6 @@ export default function SkillsSection() {
   return (
     <SectionFrame
       id="skills"
-      index="04"
       title="Technical Skills"
       subtitle="Tools, languages, cloud primitives, and AI infrastructure used across production engineering work."
     >

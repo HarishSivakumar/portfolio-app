@@ -77,9 +77,9 @@ export const PROFILE = {
   name: "Harish Sivakumar",
   initials: "HS",
   identity: "Software Engineer | Full Stack · Backend · Applied AI",
-  headline: "Production software, AI infrastructure, and cloud systems.",
+  headline: "Full stack products, analytics, workflow automation, and applied AI.",
   heroSummary:
-    "Software engineer building production AI pipelines, serverless cloud backends, and analytical data systems",
+    "Software engineer building full stack products, analytics, workflow automations, and internal tools",
   location: "India · Open to Global Opportunities",
   availability: "Open to Software, Full Stack, Backend & Applied AI roles",
   resumePath: "/Harish-Sivakumar-Resume.pdf",
@@ -107,7 +107,7 @@ export const NAV_ITEMS = [
 export const ABOUT_PARAGRAPHS = [
   "I’m a Software Engineer focused on building practical software and AI-powered products. My journey into engineering began during college, when I joined ZipTier, an AI marketing and sales SaaS startup, as an AI Engineering Intern.",
 
-  "What started as an internship evolved into a full-time role as a Full Stack Engineer working across AI and Analytics. Since then, I’ve been involved in building and shipping production systems spanning serverless backend architecture, APIs, data infrastructure, RAG pipelines, AI integrations, analytics, and customer-facing product workflows.",
+  "What started as an internship evolved into a full-time role as a Full Stack Engineer working across AI and Analytics. Since then, I’ve shipped production systems spanning backend services, APIs, RAG pipelines, analytics, workflow automations, internal tools, and customer-facing product features.",
 
   "I’m targeting Software Engineer, Full Stack Engineer, Backend Engineer, and Applied AI Engineer roles. My analytics and data engineering experience supports that focus: building reliable product systems from APIs and data pipelines to AI workflows.",
 
@@ -156,13 +156,13 @@ export const ENGINEERING_HIGHLIGHTS: HighlightMetric[] = [
     value: "70–90%",
     label: "Engineering & Ops Automation",
     detail:
-      "Shipped Step Functions + SES anomaly reporting (10+ hrs/wk saved), automated QA regression (70–80%), and AI-agent docs (80–90% faster).",
+      "Built internal tooling and workflow automations, including lead follow-up across Apollo and Gmail (~70–80% productivity improvement), automated QA (70–80%), and AI-agent docs (80–90% faster).",
   },
 ];
 
 export const ZIPTIER_EXPERIENCE = {
   company: "ZipTier",
-  companyContext: "US-based AI-powered marketing & sales SaaS platform",
+  companyContext: "AI-powered marketing & sales SaaS platform",
   overallPeriod: "June 2025 – Present",
   roles: [
     {
@@ -170,7 +170,7 @@ export const ZIPTIER_EXPERIENCE = {
       period: "January 2026 – Present",
       type: "Full-Time",
       summary:
-        "Transitioned from internship to full-time ownership across backend architecture, AI pipelines, data engineering, cloud observability, and product infrastructure.",
+        "Transitioned from internship to full-time ownership across backend systems, AI pipelines, analytics, workflow automation, internal tooling, and product infrastructure.",
     },
     {
       title: "AI Engineering Intern",
@@ -184,6 +184,30 @@ export const ZIPTIER_EXPERIENCE = {
     {
       text: "Built and maintained 60+ AWS Lambda functions supporting AI-powered applications, analytics, integrations, and core business workflows.",
       domain: "Cloud & Backend",
+    },
+    {
+      text: "Built lead follow-up workflows across Apollo, email inboxes, and Gmail to identify ideal customer prospects, track where potential customers stand, and prompt timely follow-up; estimated 70–80% improvement in follow-up productivity.",
+      domain: "Integrations & Product",
+    },
+    {
+      text: "Implemented discount code support with Stripe for the subscription checkout flow.",
+      domain: "Integrations & Product",
+    },
+    {
+      text: "Built workflow automations and AI-assisted engineering setups with Claude Code, Claude Skills and plugins, Claude Artifacts, and Claude Cowork for developers and business teams.",
+      domain: "AI & RAG",
+    },
+    {
+      text: "Used Codex and ChatGPT alongside Claude tools to support implementation, documentation, and repeatable engineering workflows.",
+      domain: "AI & RAG",
+    },
+    {
+      text: "Architected and built core analytics data pipelines now relied upon as an upstream dependency across ~95% of platform services.",
+      domain: "Data & Analytics",
+    },
+    {
+      text: "Built multiple internal engineering and operational tools that reduced manual effort by 70–75%.",
+      domain: "Integrations & Product",
     },
     {
       text: "Worked extensively across AWS services including Lambda, API Gateway, Step Functions, SES, CloudWatch, and Amazon ECR.",
@@ -230,20 +254,12 @@ export const ZIPTIER_EXPERIENCE = {
       domain: "AI & RAG",
     },
     {
-      text: "Introduced AI-assisted engineering workflows—configuring Claude Code (skills, plugins, scheduled tasks, and artifacts) for developers and Cowork setups for founders and decision-makers.",
-      domain: "AI & RAG",
-    },
-    {
       text: "Introduced and contributed to an automated Pull Request review agent to catch security issues early and ship code faster.",
       domain: "AI & RAG",
     },
     {
       text: "Designed an AI-agent documentation automation pipeline generating SEO/AEO-ready docs with high-quality automated screenshots, cutting documentation time by 80–90%.",
       domain: "AI & RAG",
-    },
-    {
-      text: "Architected and built core analytics data pipelines now relied upon as an upstream dependency across ~95% of platform services.",
-      domain: "Data & Analytics",
     },
     {
       text: "Designed and worked with 30+ DynamoDB tables and 30+ Amazon Redshift tables, including materialized views, stored procedures, CTEs, and analytical SQL workflows.",
@@ -281,10 +297,6 @@ export const ZIPTIER_EXPERIENCE = {
       text: "Contributed to product analytics, Google Analytics 4 instrumentation, and Google Ads conversion tracking.",
       domain: "Integrations & Product",
     },
-    {
-      text: "Built multiple internal engineering and operational tools that reduced manual effort by 70–75%.",
-      domain: "Integrations & Product",
-    },
   ] as ExperienceBullet[],
   stack: [
     "Python",
@@ -304,12 +316,20 @@ export const ZIPTIER_EXPERIENCE = {
     "AssemblyAI",
     "Stripe",
     "Rewardful",
+    "Apollo",
+    "Gmail",
     "HubSpot",
     "Salesforce",
     "Microsoft Clarity",
     "GA4 & GSC",
     "GraphQL",
     "REST",
+    "Claude Code",
+    "Claude Cowork",
+    "Claude Artifacts",
+    "Claude Skills & Plugins",
+    "Codex",
+    "ChatGPT",
   ],
 };
 
@@ -392,9 +412,17 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "tools",
     name: "Tools & Integrations",
-    summary: "Connecting third-party CRMs, billing, extraction engines, voice AI, and product telemetry.",
+    summary: "Building automations across sales tools, billing, AI assistants, and product analytics.",
     items: [
       "Git & GitHub",
+      "Apollo",
+      "Gmail",
+      "Claude Code",
+      "Claude Cowork",
+      "Claude Artifacts",
+      "Claude Skills & Plugins",
+      "Codex",
+      "ChatGPT",
       "Stripe",
       "Rewardful",
       "HubSpot",
@@ -485,8 +513,6 @@ export const EDUCATION = {
   degree: "B.Tech in Computer Science Engineering",
   institution: "Bennett University",
   location: "Greater Noida, India",
-  period: "September 2022 – May 2026",
-  graduation: "Graduated in 2026",
   cgpa: "8.99 / 10",
   highlights: [
     "Completed core computer science coursework across algorithms, databases, distributed systems, and software engineering.",

@@ -27,7 +27,6 @@ export default function HonorsSection() {
   return (
     <SectionFrame
       id="honors"
-      index="07"
       title="Honors & Certifications"
       subtitle="Competitive hackathons, national engineering challenges, and verified technical credentials across AI, analytics, and security."
     >
