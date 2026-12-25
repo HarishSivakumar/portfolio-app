@@ -28,6 +28,14 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
+            href={PROFILE.links.medium}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[var(--text-ink)]"
+          >
+            Medium
+          </a>
+          <a
             href={`mailto:${PROFILE.links.email}`}
             className="transition-colors hover:text-[var(--text-ink)]"
           >

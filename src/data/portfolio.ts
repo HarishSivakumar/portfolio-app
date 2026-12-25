@@ -86,6 +86,7 @@ export const PROFILE = {
   links: {
     github: "https://github.com/HarishSivakumar",
     linkedin: "https://www.linkedin.com/in/harish2101",
+    medium: "https://medium.com/@harish210105/about",
     email: "harish210105@gmail.com",
   },
   // Place a real photograph at public/images/harish-portrait.jpg and set hasPortrait: true

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Copy, Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import SectionFrame from "./SectionFrame";
@@ -33,7 +33,7 @@ export default function ContactSection() {
           I&apos;d love to connect.
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <a
             href={`mailto:${PROFILE.links.email}`}
             className="group flex items-center justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
@@ -81,6 +81,23 @@ export default function ContactSection() {
               </div>
               <p className="mt-1.5 truncate text-sm font-medium text-[var(--text-ink)]">
                 @HarishSivakumar
+              </p>
+            </div>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-ink)]" />
+          </a>
+          <a
+            href={PROFILE.links.medium}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+                <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <span>Medium</span>
+              </div>
+              <p className="mt-1.5 truncate text-sm font-medium text-[var(--text-ink)]">
+                @harish210105
               </p>
             </div>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-ink)]" />
